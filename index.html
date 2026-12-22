@@ -10,8 +10,29 @@
 <body>
   <header class="top">
     <div class="brand">ru-base-8m-potato</div>
-    <div id="status" class="status" data-state="loading">загрузка…</div>
+    <div class="top-right">
+      <div id="status" class="status" data-state="loading">загрузка…</div>
+      <button id="new-session" class="ghost" type="button" disabled>Новая сессия</button>
+    </div>
   </header>
+
+  <div class="ctx">
+    <div class="ctx-bar"><div id="ctx-fill"></div></div>
+    <span id="ctx-label" class="ctx-label">— / —</span>
+  </div>
+
+  <div class="settings">
+    <label>temp
+      <input id="set-temp" type="number" min="0" max="2" step="0.05" value="0.7">
+    </label>
+    <label>top_k
+      <input id="set-topk" type="number" min="1" max="100" step="1" value="40">
+    </label>
+    <label>ctx
+      <input id="set-ctx" type="number" min="128" max="8192" step="128" value="2048">
+    </label>
+    <span class="settings-note">ctx применяется с перезагрузкой модели</span>
+  </div>
 
   <main id="chat" class="chat" aria-live="polite">
     <div class="empty" id="empty">
