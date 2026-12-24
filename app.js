@@ -1,4 +1,4 @@
-// Chat with ru-base-8m-potato-f16.gguf, fully in the browser.
+// Chat with ru-sft-64m-v2-q8_0.gguf, fully in the browser.
 // Runtime: wllama (llama.cpp compiled to WebAssembly), loaded from jsDelivr.
 import { Wllama } from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/index.js';
 
@@ -8,11 +8,11 @@ const WASM_PATHS = {
   default: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm/wllama.wasm',
 };
 
-const MODEL_URL = './ru-base-8m-potato-f16.gguf';
-const MAX_NEW_TOKENS = 256;
+const MODEL_URL = './ru-sft-64m-v2-q8_0.gguf';
+const MAX_NEW_TOKENS = 160;
 const MSG_OVERHEAD = 8; // role markers added by the chat template
-const SETTINGS_KEY = 'potato-chat-settings';
-const DEFAULT_SETTINGS = { n_ctx: 2048, temperature: 0.7, top_k: 40 };
+const SETTINGS_KEY = 'vulpes-64m-chat-settings';
+const DEFAULT_SETTINGS = { n_ctx: 384, temperature: 0.6, top_k: 40 };
 
 const els = {
   status: document.getElementById('status'),
@@ -68,7 +68,7 @@ function emptyState() {
   div.className = 'empty';
   div.id = 'empty';
   div.innerHTML =
-    '<p>Крошечная модель на <strong>8M параметров</strong> — целиком в вашем браузере.</p>' +
+    '<p>Русская модель на <strong>63M параметров</strong> — целиком в вашем браузере.</p>' +
     '<p class="hint">Напишите сообщение. Отвечает коротко и по-русски.</p>';
   els.chat.appendChild(div);
 }
@@ -126,7 +126,7 @@ async function loadModel() {
   setControlsEnabled(false);
   setStatus('загрузка…', 'loading');
   els.boot.classList.remove('hidden');
-  els.bootNote.textContent = 'первый запуск скачает ~16 МБ';
+  els.bootNote.textContent = 'первый запуск скачает ~64 МБ';
   els.barFill.style.width = '0%';
 
   try {
@@ -305,7 +305,7 @@ els.setCtx.addEventListener('change', () => {
     return;
   }
   const v = parseInt(els.setCtx.value, 10);
-  if (Number.isFinite(v)) settings.n_ctx = Math.min(8192, Math.max(128, v));
+  if (Number.isFinite(v)) settings.n_ctx = Math.min(384, Math.max(128, v));
   els.setCtx.value = settings.n_ctx;
   saveSettings();
   if (ready) loadModel();

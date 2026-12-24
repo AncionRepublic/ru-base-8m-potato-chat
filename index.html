@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ru-base-8m-potato</title>
-  <meta name="description" content="Крошечная языковая модель на 8M параметров, работающая прямо в браузере на wllama (llama.cpp WASM).">
+  <title>ru-sft-64m-v2</title>
+  <meta name="description" content="Русская языковая модель на 63M параметров (VULPES, GGUF Q8_0), работающая прямо в браузере на wllama (llama.cpp WASM).">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand">ru-base-8m-potato</div>
+    <div class="brand">ru-sft-64m-v2</div>
     <div class="top-right">
       <div id="status" class="status" data-state="loading">загрузка…</div>
       <button id="new-session" class="ghost" type="button" disabled>Новая сессия</button>
@@ -29,14 +29,14 @@
       <input id="set-topk" type="number" min="1" max="100" step="1" value="40">
     </label>
     <label>ctx
-      <input id="set-ctx" type="number" min="128" max="8192" step="128" value="2048">
+      <input id="set-ctx" type="number" min="128" max="384" step="128" value="384">
     </label>
     <span class="settings-note">ctx применяется с перезагрузкой модели</span>
   </div>
 
   <main id="chat" class="chat" aria-live="polite">
     <div class="empty" id="empty">
-      <p>Крошечная модель на <strong>8M параметров</strong> — целиком в вашем браузере.</p>
+      <p>Русская модель на <strong>63M параметров</strong> — целиком в вашем браузере.</p>
       <p class="hint">Напишите сообщение. Отвечает коротко и по-русски.</p>
     </div>
   </main>
@@ -49,7 +49,7 @@
   <div id="boot" class="boot">
     <div class="boot-title">Загрузка модели</div>
     <div class="bar"><div id="bar-fill"></div></div>
-    <div id="boot-note" class="boot-note">первый запуск скачает ~16 МБ</div>
+    <div id="boot-note" class="boot-note">первый запуск скачает ~64 МБ</div>
   </div>
 
   <script type="module" src="app.js"></script>
