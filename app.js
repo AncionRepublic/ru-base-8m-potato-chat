@@ -1,4 +1,4 @@
-// Chat with ru-sft-64m-v2-q8_0.gguf, fully in the browser.
+// Chat with ru-sft-64m-v3-q8_0.gguf, fully in the browser.
 // Runtime: wllama (llama.cpp compiled to WebAssembly), loaded from jsDelivr.
 import { Wllama } from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/index.js';
 
@@ -8,7 +8,7 @@ const WASM_PATHS = {
   default: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm/wllama.wasm',
 };
 
-const MODEL_URL = './ru-sft-64m-v2-q8_0.gguf';
+const MODEL_URL = './ru-sft-64m-v3-q8_0.gguf';
 const MAX_NEW_TOKENS = 160;
 const MSG_OVERHEAD = 8; // role markers added by the chat template
 const SETTINGS_KEY = 'vulpes-64m-chat-settings';
